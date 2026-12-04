@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhu dan Kalor Berkelanjutan</title>
+<style>
+  :root { --biru:#0a4d8c; --hijau:#3a9d5d; --terang:#f4f8fc; --teks:#222; --abu:#666; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--teks); line-height:1.65; background:#fff; }
+  header { background:var(--biru); color:#fff; padding:18px 16px; }
+  header h1 { margin:0; font-size:1.4em; }
+  header p { margin:4px 0 0; opacity:.9; font-size:.95em; }
+  nav { background:#07386a; display:flex; flex-wrap:wrap; }
+  nav a { color:#fff; text-decoration:none; padding:12px 16px; font-size:.95em; }
+  nav a:hover, nav a.aktif { background:var(--hijau); }
+  main { max-width:880px; margin:0 auto; padding:20px 16px 48px; }
+  section { display:none; }
+  section.aktif { display:block; }
+  h2 { color:var(--biru); border-bottom:2px solid var(--hijau); padding-bottom:4px; margin-top:0; }
+  h3 { color:var(--hijau); margin-top:26px; }
+  .kartu { background:var(--terang); border-left:5px solid var(--hijau); padding:14px 18px; margin:16px 0; border-radius:4px; }
+  .rumus { text-align:center; font-family:"Times New Roman",serif; font-size:1.2em; background:#fff; border:1px solid #ddd; padding:10px; margin:12px 0; border-radius:4px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin:16px 0; }
+  .grid div { background:var(--terang); padding:14px; border-radius:6px; }
+  .grid strong { color:var(--biru); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; }
+  th, td { border:1px solid #bbb; padding:8px; text-align:left; vertical-align:top; }
+  th { background:#e8f1fb; }
+  .tombol { display:inline-block; background:var(--biru); color:#fff; text-decoration:none; padding:10px 18px; border-radius:5px; margin:6px 6px 6px 0; }
+  .tombol:hover { background:#07386a; }
+  footer { text-align:center; color:var(--abu); font-size:.85em; padding:18px; border-top:1px solid #eee; }
+  @media (max-width:600px) { nav a { padding:10px 12px; font-size:.9em; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Suhu dan Kalor Berkelanjutan</h1>
+  <p>Pembelajaran fisika kelas X yang menghubungkan konsep kalor dengan aksi iklim (SDGs 13)</p>
+</header>
+
+<nav id="menu">
+  <a href="#beranda" data-tab="beranda">Beranda</a>
+  <a href="#materi" data-tab="materi">Materi</a>
+  <a href="#sdgs" data-tab="sdgs">SDGs 13</a>
+  <a href="#latihan" data-tab="latihan">E-LKPD</a>
+  <a href="#tentang" data-tab="tentang">Tentang</a>
+</nav>
+
+<main>
+
+  <section id="beranda">
+    <h2>Selamat datang</h2>
+    <p>Situs ini berisi materi suhu dan kalor untuk kelas X SMA. Setiap konsep dikaitkan dengan fenomena yang dekat dengan kehidupan sehari-hari, seperti memasak, mandi air hangat, dan menjaga suhu ruangan, serta dengan isu perubahan iklim.</p>
+
+    <div class="kartu">
+      <p><strong>Pertanyaan utama:</strong> Bagaimana cara kita memahami energi panas yang berpindah, dan bagaimana pemahaman itu membantu kita menghemat energi serta mengurangi dampak perubahan iklim?</p>
+    </div>
+
+    <div class="grid">
+      <div><strong>1. Materi</strong><br>Konsep suhu, kalor, dan perpindahan kalor.</div>
+      <div><strong>2. SDGs 13</strong><br>Bagaimana energi panas berkaitan dengan iklim.</div>
+      <div><strong>3. E-LKPD</strong><br>Latihan terpandu dengan langkah Polya.</div>
+    </div>
+  </section>
+
+  <section id="materi">
+    <h2>Materi: Suhu dan Kalor</h2>
+
+    <h3>Suhu dan kalor</h3>
+    <p><strong>Suhu</strong> menunjukkan tingkat panas-dinginnya suatu benda, yang berkaitan dengan energi kinetik rata-rata partikelnya. <strong>Kalor</strong> adalah energi yang berpindah dari benda bersuhu tinggi ke benda bersuhu rendah. Dua benda bisa bersuhu sama, tetapi jumlah kalor yang dimilikinya berbeda jika massanya berbeda.</p>
+
+    <h3>Menghitung kalor</h3>
+    <div class="rumus">Q = m · c · ΔT</div>
+    <table>
+      <tr><th>Simbol</th><th>Arti</th><th>Satuan</th></tr>
+      <tr><td>Q</td><td>Kalor</td><td>joule (J)</td></tr>
+      <tr><td>m</td><td>Massa zat</td><td>kg</td></tr>
+      <tr><td>c</td><td>Kalor jenis: kalor yang dibutuhkan 1 kg zat untuk menaikkan suhu 1 °C</td><td>J/kg°C</td></tr>
+      <tr><td>ΔT</td><td>Perubahan suhu</td><td>°C atau K</td></tr>
+    </table>
+
+    <h3>Asas Black</h3>
+    <p>Pada campuran dua zat yang tidak bertukar kalor dengan lingkungan, kalor yang dilepas zat bersuhu tinggi sama dengan kalor yang diterima zat bersuhu rendah.</p>
+    <div class="rumus">Q lepas = Q terima</div>
+
+    <h3>Perpindahan kalor</h3>
+    <div class="grid">
+      <div><strong>Konduksi</strong><br>Perpindahan kalor melalui zat padat tanpa disertai perpindahan partikel. Contoh: sendok logam yang menjadi panas saat dicelupkan ke air panas.</div>
+      <div><strong>Konveksi</strong><br>Perpindahan kalor melalui aliran fluida (cair atau gas). Contoh: air panas yang naik dan air dingin yang turun dalam panci.</div>
+      <div><strong>Radiasi</strong><br>Perpindahan kalor melalui gelombang elektromagnetik tanpa memerlukan zat perantara. Contoh: panas matahari yang sampai ke bumi.</div>
+    </div>
+  </section>
+
+  <section id="sdgs">
+    <h2>SDGs Poin 13: Penanganan Perubahan Iklim</h2>
+    <p>SDGs (Sustainable Development Goals) adalah agenda global untuk pembangunan berkelanjutan. Poin 13 berfokus pada tindakan untuk menangani perubahan iklim dan dampaknya.</p>
+
+    <div class="kartu">
+      <p><strong>Mengapa suhu dan kalor berkaitan dengan iklim?</strong> Gas rumah kaca di atmosfer menyerap sebagian radiasi inframerah dari permukaan bumi. Akibatnya, kalor tertahan dan suhu rata-rata bumi meningkat. Di sisi lain, energi yang kita gunakan untuk memanaskan atau mendinginkan benda memiliki jejak karbon.</p>
+    </div>
+
+    <h3>Contoh tindakan yang dapat dilakukan</h3>
+    <div class="grid">
+      <div><strong>Pemanas air tenaga surya</strong><br>Memanfaatkan radiasi matahari untuk memanaskan air, sehingga mengurangi pemakaian pemanas listrik.</div>
+      <div><strong>Atap berwarna terang</strong><br>Memantulkan lebih banyak radiasi matahari, sehingga ruangan tidak mudah panas.</div>
+      <div><strong>Ventilasi dan peneduh</strong><br>Membantu sirkulasi udara dan mengurangi pemakaian pendingin ruangan.</div>
+    </div>
+  </section>
+
+  <section id="latihan">
+    <h2>E-LKPD: Latihan Terpandu</h2>
+    <p>E-LKPD berisi aktivitas bertahap: memahami fenomena, eksplorasi konsep, pemecahan masalah dengan langkah Polya, refleksi aksi iklim, dan evaluasi diri. Jawaban dapat disimpan otomatis di browser yang sama.</p>
+
+    <div class="kartu">
+      <p><strong>Langkah Polya:</strong> memahami masalah → merencanakan penyelesaian → melaksanakan rencana → memeriksa kembali.</p>
+    </div>
+
+    <p>
+      <a class="tombol" href="E-LKPD_SUHU_KALOR_SDGS13_v3.html">Buka E-LKPD (versi siswa)</a>
+    </p>
+    <p style="color:var(--abu); font-size:.9em;">Tautan ini membuka file E-LKPD yang ada di folder yang sama dengan halaman ini. Simpan keduanya dalam satu folder.</p>
+  </section>
+
+  <section id="tentang">
+    <h2>Tentang Situs Ini</h2>
+    <p>Situs ini merupakan bagian dari penelitian pengembangan (Research and Development) E-LKPD berorientasi SDGs poin 13 pada materi suhu dan kalor, untuk melatih kemampuan pemecahan masalah peserta didik kelas X SMA. Penelitian menggunakan model pengembangan 4D.</p>
+
+    <h3>Sasaran pengguna</h3>
+    <ul>
+      <li>Peserta didik kelas X SMA</li>
+      <li>Guru fisika yang ingin mengintegrasikan SDGs dalam pembelajaran</li>
+    </ul>
+
+    <h3>Catatan</h3>
+    <p>Materi pada situs ini bersifat draf untuk uji coba. Validitas, efektivitas, dan respon pengguna akan dinyatakan setelah validasi ahli dan uji lapangan dilaksanakan.</p>
+  </section>
+
+</main>
+
+<footer>Suhu dan Kalor Berkelanjutan · Draf untuk uji coba</footer>
+
+<script>
+  function tampilkanTab(id) {
+    var ada = document.getElementById(id);
+    if (!ada || ada.tagName !== 'SECTION') id = 'beranda';
+    document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('aktif', s.id === id); });
+    document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('aktif', a.dataset.tab === id); });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('nav a').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.tab); tampilkanTab(a.dataset.tab); });
+  });
+  window.addEventListener('hashchange', function () { tampilkanTab(location.hash.slice(1)); });
+  tampilkanTab(location.hash.slice(1) || 'beranda');
+</script>
+</body>
+</html>

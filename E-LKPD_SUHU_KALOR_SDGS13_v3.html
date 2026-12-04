@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-LKPD Suhu dan Kalor SDGs 13 v3</title>
+<style>
+  :root { --biru:#0a4d8c; --hijau:#3a9d5d; --abu:#666; }
+  body { font-family: Arial, Helvetica, sans-serif; line-height:1.6; max-width:840px; margin:24px auto; padding:0 16px; color:#222; }
+  h1 { color:var(--biru); text-align:center; margin-bottom:4px; }
+  h2 { color:var(--biru); border-bottom:2px solid var(--hijau); padding-bottom:4px; margin-top:36px; }
+  h3 { color:var(--hijau); margin-top:24px; }
+  .sub { text-align:center; color:#555; margin-top:0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; }
+  th, td { border:1px solid #999; padding:8px; text-align:left; vertical-align:top; }
+  th { background:#e8f1fb; }
+  .box { border-left:5px solid var(--hijau); background:#f2faf5; padding:12px 16px; margin:16px 0; }
+  .ans { border:1px dashed #888; min-height:56px; padding:8px; margin:6px 0 16px; background:#fff; }
+  .formula { text-align:center; font-family:"Times New Roman",serif; font-size:1.15em; background:#f7f7f7; padding:8px; margin:10px 0; }
+  .polya { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+  .polya div { flex:1; min-width:150px; background:#e8f1fb; padding:10px; border-radius:6px; text-align:center; font-weight:bold; }
+  details { background:#fafafa; border:1px solid #ddd; border-radius:6px; padding:8px 12px; margin:8px 0; }
+  summary { cursor:pointer; color:var(--biru); font-weight:bold; }
+  input[type=number], input[type=text] { padding:6px; font-size:1em; width:140px; }
+  button { background:var(--biru); color:#fff; border:none; padding:8px 14px; border-radius:5px; cursor:pointer; font-size:0.95em; margin:4px 4px 4px 0; }
+  button:hover { background:#07386a; }
+  .sekunder { background:#777; }
+  .hasil { font-weight:bold; margin-top:6px; min-height:1.5em; }
+  .ok { color:#1a7a3a; } .salah { color:#b02a2a; }
+  .progres { position:sticky; top:0; background:#fff; border-bottom:1px solid #ddd; padding:8px 0; z-index:5; font-size:0.95em; }
+  .bar { height:8px; background:#e5e5e5; border-radius:4px; overflow:hidden; margin-top:4px; }
+  .bar > div { height:100%; width:0; background:var(--hijau); transition:width .3s; }
+  .footer { text-align:center; font-size:0.85em; color:var(--abu); margin-top:40px; }
+  @media print {
+    button, .progres, input[type=number] { display:none !important; }
+    details { display:block; }
+    details > summary { display:none; }
+    details > p { display:block; }
+    .ans { min-height:90px; }
+    body { max-width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progres">
+  <div id="teksProgres">Kemajuan: 0 dari 0 bagian terisi</div>
+  <div class="bar"><div id="barProgres"></div></div>
+</div>
+
+<h1>E-LKPD FISIKA</h1>
+<p class="sub"><strong>Suhu dan Kalor</strong><br>Berorientasi SDGs Poin 13: Penanganan Perubahan Iklim</p>
+
+<table>
+  <tr><th style="width:32%">Mata Pelajaran</th><td>Fisika</td></tr>
+  <tr><th>Kelas / Semester</th><td>X (Sepuluh) / Genap</td></tr>
+  <tr><th>Alokasi Waktu</th><td>2 x 45 menit</td></tr>
+  <tr><th>Nama Kelompok / Anggota</th><td>&nbsp;</td></tr>
+  <tr><th>Tanggal</th><td>&nbsp;</td></tr>
+</table>
+
+<h2>A. Petunjuk Penggunaan</h2>
+<ol>
+  <li>Baca setiap fenomena dengan teliti sebelum menjawab.</li>
+  <li>Kerjakan aktivitas berurutan dari Fase 1 sampai Fase 5.</li>
+  <li>Tulis langkah penyelesaian, bukan hanya jawaban akhir.</li>
+  <li>Gunakan 4 langkah Polya pada setiap masalah: <strong>memahami masalah, merencanakan penyelesaian, melaksanakan rencana, dan memeriksa kembali</strong>.</li>
+  <li>Diskusikan dengan kelompok. Setiap anggota mencatat hasil diskusinya sendiri.</li>
+  <li>Jawabanmu tersimpan otomatis di browser ini. Jika ingin menyimpan permanen, pilih <em>Cetak</em> lalu simpan sebagai PDF.</li>
+</ol>
+
+<h2>B. Tujuan Pembelajaran</h2>
+<table>
+  <tr><th style="width:12%">Kode</th><th>Tujuan Pembelajaran</th></tr>
+  <tr><td>T1</td><td>Membedakan pengertian suhu dan kalor serta menjelaskan hubungannya.</td></tr>
+  <tr><td>T2</td><td>Menghitung kalor yang diperlukan untuk mengubah suhu suatu zat dengan Q = m·c·ΔT.</td></tr>
+  <tr><td>T3</td><td>Menerapkan asas Black pada campuran dua zat yang berbeda suhu.</td></tr>
+  <tr><td>T4</td><td>Menjelaskan tiga cara perpindahan kalor (konduksi, konveksi, radiasi).</td></tr>
+  <tr><td>T5</td><td>Menyelesaikan masalah kontekstual menggunakan 4 langkah Polya.</td></tr>
+  <tr><td>T6</td><td>Merumuskan tindakan nyata untuk mengurangi dampak perubahan iklim (SDGs 13).</td></tr>
+</table>
+
+<h2>C. Konteks: Mengapa Suhu dan Kalor Penting bagi Iklim?</h2>
+<div class="box">
+  <p>Gas rumah kaca di atmosfer menyerap sebagian radiasi inframerah yang dipancarkan permukaan bumi, sehingga kalor tertahan dan suhu rata-rata bumi naik. Setiap energi yang kita pakai untuk memanaskan atau mendinginkan air dan ruangan memiliki jejak karbon. Dengan memahami suhu dan kalor, kita dapat memilih cara yang lebih hemat energi dan ikut mendukung <strong>SDGs Poin 13: Penanganan Perubahan Iklim</strong>.</p>
+</div>
+
+<h2>D. Peta Aktivitas dan Indikator Polya</h2>
+<table>
+  <tr><th>Fase</th><th>Aktivitas</th><th>Tujuan</th><th>Langkah Polya yang dilatih</th></tr>
+  <tr><td>1</td><td>Memahami fenomena</td><td>T1</td><td>Memahami masalah</td></tr>
+  <tr><td>2</td><td>Eksplorasi Q = m·c·ΔT, asas Black, perpindahan kalor</td><td>T2, T3, T4</td><td>Merencanakan penyelesaian</td></tr>
+  <tr><td>3</td><td>Pemecahan masalah 1–3</td><td>T5</td><td>Memahami, merencanakan, melaksanakan, memeriksa</td></tr>
+  <tr><td>4</td><td>Refleksi dan aksi iklim</td><td>T6</td><td>Memeriksa kembali (refleksi)</td></tr>
+  <tr><td>5</td><td>Evaluasi diri</td><td>T1–T6</td><td>Seluruh langkah</td></tr>
+</table>
+
+<h2>E. Fase 1: Memahami Fenomena</h2>
+<div class="box">
+  <p><strong>Fenomena:</strong> Sebuah keluarga di Palembang memasang pemanas air tenaga surya di atap rumah. Pada pagi hari, air dalam tangki bersuhu 28 °C. Setelah terkena sinar matahari siang, suhunya naik menjadi 58 °C. Pemanas listrik pun dapat dimatikan, sehingga konsumsi listrik rumah berkurang.</p>
+</div>
+
+<p><strong>Pertanyaan pemantik:</strong></p>
+<ol>
+  <li>Apa yang dimaksud suhu? Apakah suhu sama dengan kalor? Jelaskan dengan kata-katamu sendiri.</li>
+  <li>Dari mana energi yang menaikkan suhu air dalam tangki berasal?</li>
+  <li>Mengapa pemanas air tenaga surya dapat membantu mengurangi emisi karbon?</li>
+</ol>
+<div class="ans" contenteditable="true">&nbsp;</div>
+
+<details>
+  <summary>Petunjuk 1</summary>
+  <p>Air dalam ember besar dan gelas kecil bisa bersuhu sama, tetapi jumlah energinya berbeda.</p>
+</details>
+<details>
+  <summary>Petunjuk 2</summary>
+  <p>Sinar matahari membawa energi. Energi itu berpindah ke air. Pemanas listrik memakai energi dari pembangkit yang sebagian besar masih menggunakan bahan bakar fosil.</p>
+</details>
+
+<h2>F. Fase 2: Eksplorasi Konsep</h2>
+
+<h3>Aktivitas 2.1: Hubungan Massa, Perubahan Suhu, dan Kalor (T2)</h3>
+<p>Air memiliki kalor jenis <em>c</em> = 4200 J/kg°C. Persamaan yang digunakan:</p>
+<div class="formula">Q = m · c · ΔT</div>
+
+<p>Lengkapi tabel, lalu periksa jawabanmu dengan tombol di bawahnya.</p>
+<table>
+  <tr><th>Massa m (kg)</th><th>ΔT (°C)</th><th>Kalor Q (J)</th></tr>
+  <tr><td>1</td><td>30</td><td><input type="text" class="kunciQ" data-nilai="126000" placeholder="..."></td></tr>
+  <tr><td>2</td><td>30</td><td><input type="text" class="kunciQ" data-nilai="252000" placeholder="..."></td></tr>
+  <tr><td>2</td><td>60</td><td><input type="text" class="kunciQ" data-nilai="504000" placeholder="..."></td></tr>
+  <tr><td>4</td><td>30</td><td><input type="text" class="kunciQ" data-nilai="504000" placeholder="..."></td></tr>
+</table>
+<button onclick="cekTabelQ()">Periksa tabel</button>
+<div class="hasil" id="hasilTabelQ"></div>
+
+<div class="box">
+  <p><strong>Kalkulator Q = m·c·ΔT</strong></p>
+  m (kg) <input type="number" id="cm" value="1" min="0" step="any">
+  ΔT (°C) <input type="number" id="cdt" value="30" step="any">
+  <button onclick="hitungQ()">Hitung Q</button>
+  <div class="hasil" id="hasilQ"></div>
+</div>
+
+<p><strong>Pertanyaan analisis:</strong></p>
+<ol>
+  <li>Bagaimana hubungan massa air dengan kalor yang dibutuhkan? Jelaskan dari tabelmu.</li>
+  <li>Bagaimana hubungan perubahan suhu dengan kalor yang dibutuhkan?</li>
+  <li>Jika suatu zat memiliki kalor jenis lebih kecil dari air, apa akibatnya terhadap kalor yang diperlukan untuk menaikkan suhunya sebesar yang sama? Mengapa hal ini penting saat memilih bahan tangki pemanas?</li>
+</ol>
+<div class="ans" contenteditable="true">&nbsp;</div>
+
+<details>
+  <summary>Petunjuk</summary>
+  <p>Coba gandakan massa sambil menjaga ΔT tetap. Lihat apakah Q juga ikut menjadi dua kali lipat.</p>
+</details>
+
+<h3>Aktivitas 2.2: Asas Black (T3)</h3>
+<p>Gelas A berisi 0,2 kg air panas bersuhu 80 °C. Gelas B berisi 0,3 kg air bersuhu 20 °C. Kedua air dicampur. Anggap tidak ada kalor yang hilang ke lingkungan.</p>
+<p>Gunakan asas Black: <em>Q lepas = Q terima</em>. Tuliskan persamaannya, lalu hitung suhu campuran.</p>
+<div class="ans" contenteditable="true">Persamaan: ...<br>Penyelesaian: ...</div>
+
+<p><strong>Periksa suhu campuran yang kamu peroleh:</strong></p>
+<input type="number" id="tCampur" step="any" placeholder="°C">
+<button onclick="cekBlack()">Periksa</button>
+<div class="hasil" id="hasilBlack"></div>
+
+<details>
+  <summary>Petunjuk</summary>
+  <p>Misalkan suhu campuran = T. Air panas melepas kalor m₁·c·(80 − T). Air dingin menerima kalor m₂·c·(T − 20). Samakan keduanya, lalu c dapat dicoret.</p>
+</details>
+
+<h3>Aktivitas 2.3: Cara Perpindahan Kalor (T4)</h3>
+<table>
+  <tr><th>Cara perpindahan</th><th>Penjelasan singkat</th><th>Contoh pada pemanas air surya atau rumah</th></tr>
+  <tr><td>Konduksi</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+  <tr><td>Konveksi</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+  <tr><td>Radiasi</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+<details>
+  <summary>Petunjuk</summary>
+  <p>Radiasi: sinar matahari memanaskan kolektor tanpa perantara zat. Konduksi: kalor merambat lewat dinding tangki. Konveksi: air panas yang lebih ringan naik ke atas tangki.</p>
+</details>
+
+<h2>G. Fase 3: Pemecahan Masalah dengan Polya (T5)</h2>
+<div class="polya">
+  <div>1. Memahami masalah</div>
+  <div>2. Merencanakan penyelesaian</div>
+  <div>3. Melaksanakan rencana</div>
+  <div>4. Memeriksa kembali</div>
+</div>
+
+<h3>Masalah 1: Pemanas Air Surya Keluarga</h3>
+<p>Tangki pemanas surya berisi 100 kg air dengan suhu awal 28 °C. Setelah beberapa jam, suhunya menjadi 58 °C. Kalor jenis air 4200 J/kg°C.</p>
+
+<p><strong>a) Memahami masalah</strong> — tuliskan yang diketahui, yang ditanyakan, dan buat sketsa sederhana.</p>
+<div class="ans" contenteditable="true">&nbsp;</div>
+<details><summary>Petunjuk</summary><p>Ada tiga besaran: m, ΔT, dan c. Hitung ΔT dulu dari suhu awal dan suhu akhir.</p></details>
+
+<p><strong>b) Merencanakan penyelesaian</strong> — rumus apa yang kamu pakai dan mengapa?</p>
+<div class="ans" contenteditable="true">&nbsp;</div>
+
+<p><strong>c) Melaksanakan rencana</strong> — hitung kalor yang diserap air.</p>
+<div class="ans" contenteditable="true" style="min-height:100px">&nbsp;</div>
+<input type="text" id="jawab1" placeholder="Q dalam J">
+<button onclick="cekMasalah1()">Periksa hasil</button>
+<div class="hasil" id="hasilM1"></div>
+
+<p><strong>d) Memeriksa kembali</strong> — apakah satuannya benar dan besarnya masuk akal? Jika pemanas listrik 1000 W digunakan untuk menghasilkan kalor yang sama dengan efisiensi 100%, berapa lama waktu yang diperlukan? (Ingat 1 J = 1 W·s)</p>
+<div class="ans" contenteditable="true">&nbsp;</div>
+
+<h3>Masalah 2: Atap Gelap dan Atap Terang</h3>
+<p>Rumah A memakai atap seng gelap yang menyerap banyak radiasi matahari. Rumah B memakai atap seng terang yang memantulkan sebagian besar radiasi. Pada siang hari, suhu ruangan Rumah A lebih tinggi.</p>
+<p><strong>Tugas:</strong> Gunakan 4 langkah Polya untuk menjelaskan penyebabnya dengan konsep radiasi dan konduksi. Lalu usulkan dua tindakan sederhana yang mengurangi kebutuhan pendingin ruangan (AC).</p>
+<div class="ans" contenteditable="true" style="min-height:140px">&nbsp;</div>
+<details><summary>Petunjuk</summary><p>Atap yang menyerap lebih banyak radiasi menjadi lebih panas. Kalor kemudian merambat ke dalam ruangan melalui konduksi pada plafon.</p></details>
+
+<h3>Masalah 3: Campuran Air Mandi</h3>
+<p>Ibu ingin memperoleh 40 kg air bersuhu 40 °C dengan mencampur air panas (80 °C) dan air dingin (20 °C). Berapa kilogram air panas yang diperlukan?</p>
+<div class="ans" contenteditable="true" style="min-height:120px">&nbsp;</div>
+<details><summary>Petunjuk</summary><p>Misalkan massa air panas = m₁. Massa air dingin = (40 − m₁). Terapkan asas Black dengan suhu campuran 40 °C.</p></details>
+<p><strong>Periksa massa air panas (kg):</strong></p>
+<input type="number" id="m1Jawab" step="any" placeholder="kg">
+<button onclick="cekMasalah3()">Periksa</button>
+<div class="hasil" id="hasilM3"></div>
+
+<h2>H. Fase 4: Refleksi dan Aksi Iklim (T6)</h2>
+<div class="box">
+  <p>SDGs Poin 13 mengajak kita mengambil tindakan nyata menghadapi perubahan iklim. Tindakan kecil dari rumah dan sekolah dapat berdampak besar jika dilakukan bersama.</p>
+</div>
+<ol>
+  <li>Dari Masalah 1 sampai 3, kebiasaan atau teknologi mana yang paling besar menghemat energi? Jelaskan dengan hasil hitunganmu.</li>
+  <li>Tulis tiga kebiasaan di rumahmu yang berkaitan dengan energi panas, dan satu cara menghematnya untuk masing-masing.</li>
+</ol>
+<div class="ans" contenteditable="true" style="min-height:90px">&nbsp;</div>
+
+<p><strong>Rencana aksi kelompok di sekolah:</strong></p>
+<table>
+  <tr><th>Tindakan yang dilakukan</th><th>Penanggung jawab</th><th>Cara mengukur keberhasilan</th></tr>
+  <tr><td><input type="text" style="width:95%"></td><td><input type="text" style="width:95%"></td><td><input type="text" style="width:95%"></td></tr>
+  <tr><td><input type="text" style="width:95%"></td><td><input type="text" style="width:95%"></td><td><input type="text" style="width:95%"></td></tr>
+</table>
+
+<h2>I. Fase 5: Evaluasi Diri dan Umpan Balik</h2>
+<p>Centang kolom yang sesuai dengan kemampuanmu saat ini.</p>
+<table>
+  <tr><th>Pernyataan</th><th style="width:70px">Sudah</th><th style="width:70px">Belum</th></tr>
+  <tr><td>T1. Saya dapat membedakan suhu dan kalor.</td><td><input type="checkbox" class="cek"></td><td><input type="checkbox" class="belum"></td></tr>
+  <tr><td>T2. Saya dapat menghitung kalor dengan Q = m·c·ΔT.</td><td><input type="checkbox" class="cek"></td><td><input type="checkbox" class="belum"></td></tr>
+  <tr><td>T3. Saya dapat menerapkan asas Black pada campuran dua zat.</td><td><input type="checkbox" class="cek"></td><td><input type="checkbox" class="belum"></td></tr>
+  <tr><td>T4. Saya dapat menjelaskan tiga cara perpindahan kalor.</td><td><input type="checkbox" class="cek"></td><td><input type="checkbox" class="belum"></td></tr>
+  <tr><td>T5. Saya dapat menyelesaikan soal dengan 4 langkah Polya.</td><td><input type="checkbox" class="cek"></td><td><input type="checkbox" class="belum"></td></tr>
+  <tr><td>T6. Saya dapat menjelaskan kaitan suhu dan kalor dengan perubahan iklim.</td><td><input type="checkbox" class="cek"></td><td><input type="checkbox" class="belum"></td></tr>
+</table>
+<button onclick="umpanBalik()">Lihat umpan balik</button>
+<div class="hasil" id="hasilUmpan"></div>
+
+<p><strong>Refleksi:</strong> Bagian mana dari E-LKPD ini yang paling membantumu memecahkan masalah? Apa yang masih perlu kamu pelajari lagi?</p>
+<div class="ans" contenteditable="true">&nbsp;</div>
+
+<p style="text-align:center; margin-top:24px;">
+  <button onclick="window.print()">Cetak / Simpan PDF</button>
+  <button class="sekunder" onclick="resetJawaban()">Hapus semua jawaban</button>
+</p>
+
+<div class="footer">E-LKPD Suhu dan Kalor berorientasi SDGs Poin 13 · Versi 3 · Draf untuk uji coba</div>
+
+<script>
+  var KUNCI = 'elkpd-suhu-kalor-v3';
+
+  function angka(s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')); }
+
+  function tampilkan(id, teks, benar) {
+    var el = document.getElementById(id);
+    el.className = 'hasil ' + (benar === true ? 'ok' : benar === false ? 'salah' : '');
+    el.textContent = teks;
+  }
+
+  function hitungQ() {
+    var m = angka(document.getElementById('cm').value);
+    var dt = angka(document.getElementById('cdt').value);
+    if (isNaN(m) || isNaN(dt)) { tampilkan('hasilQ', 'Masukkan angka yang valid.'); return; }
+    tampilkan('hasilQ', 'Q = ' + (m * 4200 * dt).toLocaleString('id-ID') + ' J');
+  }
+
+  function cekTabelQ() {
+    var kotak = document.querySelectorAll('.kunciQ');
+    var salah = 0, kosong = 0;
+    kotak.forEach(function (k) {
+      var v = angka(k.value);
+      if (isNaN(v)) { kosong++; return; }
+      if (Math.abs(v - parseFloat(k.dataset.nilai)) > 1) salah++;
+    });
+    if (kosong > 0) tampilkan('hasilTabelQ', 'Isi semua kolom terlebih dahulu.');
+    else if (salah === 0) tampilkan('hasilTabelQ', 'Semua jawaban tepat! Perhatikan pola: Q berbanding lurus dengan m dan ΔT.', true);
+    else tampilkan('hasilTabelQ', salah + ' jawaban belum tepat. Ingat Q = m × 4200 × ΔT.', false);
+  }
+
+  function cekBlack() {
+    var t = angka(document.getElementById('tCampur').value);
+    if (isNaN(t)) { tampilkan('hasilBlack', 'Masukkan suhu campuran dalam °C.'); return; }
+    // 0,2(80 − T) = 0,3(T − 20) → T = 44 °C
+    if (Math.abs(t - 44) <= 0.5) tampilkan('hasilBlack', 'Tepat! Suhu campuran sekitar 44 °C.', true);
+    else tampilkan('hasilBlack', 'Belum tepat. Periksa kesetimbangan kalor: m₁(80 − T) = m₂(T − 20).', false);
+  }
+
+  function cekMasalah1() {
+    var q = angka(document.getElementById('jawab1').value);
+    if (isNaN(q)) { tampilkan('hasilM1', 'Masukkan nilai Q dalam joule.'); return; }
+    // Q = 100 × 4200 × 30 = 12.600.000 J
+    if (Math.abs(q - 12600000) <= 12600) tampilkan('hasilM1', 'Benar, Q = 1,26 × 10⁷ J. Lanjutkan ke bagian d.', true);
+    else tampilkan('hasilM1', 'Belum tepat. Periksa ΔT dan satuan massa (kg).', false);
+  }
+
+  function cekMasalah3() {
+    var m1 = angka(document.getElementById('m1Jawab').value);
+    if (isNaN(m1)) { tampilkan('hasilM3', 'Masukkan massa air panas dalam kg.'); return; }
+    // m₁ ≈ 13,3 kg
+    if (Math.abs(m1 - 13.33) <= 0.1) tampilkan('hasilM3', 'Tepat! Air panas sekitar 13,3 kg dan air dingin sekitar 26,7 kg.', true);
+    else tampilkan('hasilM3', 'Belum tepat. Gunakan m₁(40) = m₂(20) dengan m₁ + m₂ = 40.', false);
+  }
+
+  function umpanBalik() {
+    var sudah = document.querySelectorAll('.cek:checked').length;
+    var belum = document.querySelectorAll('.belum:checked').length;
+    if (sudah + belum < 6) { tampilkan('hasilUmpan', 'Lengkapi semua pernyataan terlebih dahulu.'); return; }
+    if (belum === 0) tampilkan('hasilUmpan', 'Hebat! Kamu siap melanjutkan. Coba jelaskan satu contoh aksi iklim kepada temanmu.', true);
+    else tampilkan('hasilUmpan', 'Kamu masih perlu mengulang ' + belum + ' tujuan. T1 di Fase 1, T2–T3 di Fase 2, T4 di Aktivitas 2.3, T5 di Fase 3, dan T6 di Fase 4.', false);
+  }
+
+  // Penyimpanan otomatis
+  function semuaField() {
+    return Array.prototype.slice.call(document.querySelectorAll('[contenteditable="true"], input[type=text], input[type=number], input[type=checkbox]'))
+      .filter(function (el) { return el.id !== 'cm' && el.id !== 'cdt'; });
+  }
+
+  function nilaiField(el) {
+    return el.type === 'checkbox' ? el.checked : (el.isContentEditable ? el.innerHTML : el.value);
+  }
+
+  function setNilai(el, v) {
+    if (el.type === 'checkbox') el.checked = !!v;
+    else if (el.isContentEditable) el.innerHTML = v;
+    else el.value = v;
+  }
+
+  function simpan() {
+    try {
+      var data = semuaField().map(nilaiField);
+      localStorage.setItem(KUNCI, JSON.stringify(data));
+    } catch (e) { /* penyimpanan tidak tersedia, halaman tetap berfungsi */ }
+  }
+
+  function muat() {
+    try {
+      var raw = localStorage.getItem(KUNCI);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      semuaField().forEach(function (el, i) { if (i < data.length) setNilai(el, data[i]); });
+    } catch (e) {}
+  }
+
+  function resetJawaban() {
+    if (!confirm('Hapus semua jawaban yang sudah diisi?')) return;
+    try { localStorage.removeItem(KUNCI); } catch (e) {}
+    semuaField().forEach(function (el) { setNilai(el, el.type === 'checkbox' ? false : ''); });
+    perbaruiProgres();
+  }
+
+  function perbaruiProgres() {
+    var fields = semuaField();
+    var terisi = fields.filter(function (el) {
+      if (el.type === 'checkbox') return el.checked;
+      var v = el.isContentEditable ? el.textContent.replace(/ /g, '').trim() : el.value.trim();
+      return v !== '' && v !== '...' ;
+    }).length;
+    var total = fields.length;
+    document.getElementById('teksProgres').textContent = 'Kemajuan: ' + terisi + ' dari ' + total + ' bagian terisi';
+    document.getElementById('barProgres').style.width = (total ? Math.round(terisi / total * 100) : 0) + '%';
+  }
+
+  document.addEventListener('input', function () { simpan(); perbaruiProgres(); });
+  document.addEventListener('change', function () { simpan(); perbaruiProgres(); });
+  muat();
+  perbaruiProgres();
+</script>
+</body>
+</html>
